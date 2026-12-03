@@ -9,7 +9,7 @@ namespace WarehouseManagement.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Roles = "Admin,Manager,Clerk")]
+[Authorize(Roles = "Admin,Analyst,Operator")]
 public sealed class WarehouseEventsController(
     IWarehouseEventService service,
     ILogger<WarehouseEventsController> logger) : ControllerBase
@@ -50,7 +50,7 @@ public sealed class WarehouseEventsController(
     }
 
     [HttpPut("{id:int}")]
-    [Authorize(Roles = "Admin,Manager")]
+    [Authorize(Roles = "Admin,Analyst")]
     public async Task<IActionResult> Update(int id, WarehouseEventInput input, CancellationToken ct)
     {
         var record = await service.UpdateEventAsync(id, input, UserId, ct);
@@ -71,7 +71,7 @@ public sealed class WarehouseEventsController(
     }
 
     [HttpGet("report/csv")]
-    [Authorize(Roles = "Admin,Manager")]
+    [Authorize(Roles = "Admin,Analyst")]
     public async Task<IActionResult> Csv(DateTime? start, DateTime? end, string? type, CancellationToken ct)
     {
         var csv = await service.GenerateCsvReportAsync(start, end, type, ct);

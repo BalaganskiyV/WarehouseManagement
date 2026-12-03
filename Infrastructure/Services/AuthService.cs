@@ -52,7 +52,7 @@ public sealed class AuthService(AppDbContext db, IPasswordHasher<User> hasher) :
             return null;
         }
 
-        var role = await db.Roles.SingleAsync(role => role.Name == "Clerk", ct);
+        var role = await db.Roles.SingleAsync(role => role.Name == "Operator", ct);
         var user = new User
         {
             Username = username,
