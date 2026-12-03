@@ -180,7 +180,8 @@ using (var scope = app.Services.CreateScope())
 
     var passwordHasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
     await DatabaseInitializer.SeedAsync(
-        db, passwordHasher, settings["Bootstrap:AdminPassword"], settings["Bootstrap:ManagerPassword"]);
+        db, passwordHasher, settings["Bootstrap:AdminPassword"],
+        settings["Bootstrap:AnalystPassword"] ?? settings["Bootstrap:ManagerPassword"]);
 }
 
 app.Run();
