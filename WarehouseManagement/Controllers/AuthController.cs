@@ -26,7 +26,7 @@ public sealed class AuthController(
             return Conflict(new { error = "Username is already registered." });
         }
 
-        logger.LogInformation("Registered user {UserId} with Clerk role", user.Id);
+        logger.LogInformation("Registered user {UserId} with Operator role", user.Id);
         return StatusCode(StatusCodes.Status201Created, user);
     }
 
